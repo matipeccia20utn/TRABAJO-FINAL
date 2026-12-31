@@ -9,9 +9,10 @@ import {
   updateProject,
   deleteProject,
 } from "../services/projectsService";
+import { profile } from "../config";
 
 const Projects = () => {
-  const [projects, setProjects] = useState([]);
+  const [projects, setProjects] = useState(profile.projects);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [actionError, setActionError] = useState(null);
@@ -23,8 +24,8 @@ const Projects = () => {
   useEffect(() => {
     const fetchingProjects = async () => {
       try {
-        const data = await getProjects(6);
-        setProjects(data);
+        const data = await getProjects(3);
+        setProjects([...profile.projects, ...data]);
       } catch (err) {
         setError(err.message || "No se pudieron cargar los proyectos.");
       } finally {

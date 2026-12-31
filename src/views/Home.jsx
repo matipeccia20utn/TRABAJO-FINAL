@@ -7,7 +7,7 @@ import { getProjects } from "../services/projectsService";
 import { profile } from "../config";
 
 const Home = () => {
-  const [projects, setProjects] = useState([]);
+  const [projects, setProjects] = useState(profile.projects);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
@@ -17,7 +17,7 @@ const Home = () => {
     const fetchingProjects = async () => {
       try {
         const data = await getProjects(3);
-        setProjects(data);
+        setProjects([...profile.projects, ...data].slice(0, 3));
       } catch {
         setError(true);
       } finally {
