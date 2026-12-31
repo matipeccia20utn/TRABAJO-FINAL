@@ -1,16 +1,46 @@
-# React + Vite
+# Portafolio personal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web en React que funciona como portafolio personal. Muestra mis proyectos (traídos de la API pública JSONPlaceholder), permite gestionarlos con operaciones CRUD y tiene un formulario de contacto que envía correos reales.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Navegación** con React Router DOM: Inicio, Proyectos, Sobre mí, Contacto y página 404.
+- **Consumo de API**: los proyectos se obtienen de [JSONPlaceholder](https://jsonplaceholder.typicode.com/) (`/posts`) con `fetch`, con estados de carga y manejo de errores.
+- **CRUD** de proyectos (página Proyectos): crear, leer, actualizar y borrar. Se envían los pedidos POST, PUT y DELETE a la API, pero JSONPlaceholder solo los simula y no guarda nada. Por eso los cambios también se aplican en el estado de React y se pierden al recargar la página.
+- **Formulario de contacto** con validación, confirmación y manejo de errores, usando [FormSubmit](https://formsubmit.co/).
+- **Diseño responsive** con CSS.
 
-## React Compiler
+## Tecnologías
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React, JavaScript, React Router DOM, Vite, CSS, API JSONPlaceholder, FormSubmit.
 
-## Expanding the ESLint configuration
+## Cómo ejecutarlo
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Requisitos: [Node.js](https://nodejs.org/) 20 o superior.
+
+```bash
+git clone https://github.com/TU-USUARIO/TU-REPO.git
+cd TU-REPO
+npm install
+npm run dev
+```
+
+Abrí la dirección que aparece en la terminal (normalmente http://localhost:5173).
+
+## Personalización
+
+Editá `src/config.js` con tu nombre, usuario de GitHub, correo, LinkedIn y habilidades. Tu foto va en `public/foto.jpg`.
+
+> Formulario de contacto: la primera vez que se envía un mensaje, FormSubmit manda un mail de activación al correo configurado. Hay que confirmarlo para que lleguen los mensajes.
+
+## Estructura
+
+```
+src/
+├── components/   # Header, ProjectCard, ProjectForm, ProfilePhoto, Loader, ErrorMessage
+├── router/       # RouterApp (rutas)
+├── services/     # projectsService (pedidos a la API)
+├── views/        # Home, Projects, AboutMe, Contact, NotFound
+├── config.js     # Datos personales
+└── index.css     # Estilos
+```
