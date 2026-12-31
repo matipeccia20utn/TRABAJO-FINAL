@@ -19,8 +19,8 @@ React, JavaScript, React Router DOM, Vite, CSS, API JSONPlaceholder, FormSubmit.
 Requisitos: [Node.js](https://nodejs.org/) 20 o superior.
 
 ```bash
-git clone https://github.com/TU-USUARIO/TU-REPO.git
-cd TU-REPO
+git clone https://github.com/matipeccia20utn/TRABAJO-FINAL.git
+cd TRABAJO-FINAL
 npm install
 npm run dev
 ```
