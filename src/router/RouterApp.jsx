@@ -1,6 +1,6 @@
 import {BrowserRouter, Routes, Route} from 'react-router-dom'
 import { Home } from  '../views/Home'   
-import { AboutUs } from  '../views/AboutUs'
+import { AboutMe } from  '../views/AboutMe'
 import { Contact } from  '../views/Contact'
 
 
@@ -12,7 +12,7 @@ const RouterApp = () => {
             <Header />
             <Routes>
                 <Route path="/" element={<Home />} />
-                <Route path="/sobre-nosotros" element={<AboutUs />} />
+                <Route path="/sobre-nosotros" element={<AboutMe />} />
                 <Route path="/contacto" element={<Contact />} />
             </Routes>
         </BrowserRouter>
