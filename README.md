@@ -16,6 +16,14 @@ React, JavaScript, React Router DOM, Vite, CSS, API JSONPlaceholder, FormSubmit.
 
 ## Cómo ejecutarlo
 
+Requisitos: [Node.js](https://nodejs.org/) 20 o superior.
+
+```bash
+git clone https://github.com/TU-USUARIO/TU-REPO.git
+cd TU-REPO
+npm install
+npm run dev
+```
 
 Abrí la dirección que aparece en la terminal (normalmente http://localhost:5173).
 
